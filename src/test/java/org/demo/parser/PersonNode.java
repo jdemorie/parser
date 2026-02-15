@@ -11,9 +11,9 @@ public class PersonNode extends DefaultXmlNode {
   }
 
   @Override
-  public XmlNode getSubNode(String childName, Attributes xmlAttrs) {
+  public XmlNode getSubNode(String childName, Attributes xmlAttrs) throws XmlParsingException {
     if (childName.equals("name")) {
-      return new NameNode(tags);
+      return new NameNode(tags, xmlAttrs);
     }
     if (childName.equals("age")) {
       return new AgeNode(tags);

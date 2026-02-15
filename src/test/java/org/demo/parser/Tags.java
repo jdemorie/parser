@@ -4,13 +4,13 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Tags {
-  private final Map<String, String> tags = new HashMap<>();
+  private final Map<String, Tag> tags = new HashMap<>();
 
-  public String getValue(String tagName) {
-    return tags.get(tagName);
+  public void addTag(Tag tag) {
+    tags.put(tag.tagName(), tag);
   }
 
-  public void addTag(String tagName, String tagValue) {
-    tags.put(tagName, tagValue);
+  public Tag getTag(String tagName) {
+    return tags.get(tagName);
   }
 }

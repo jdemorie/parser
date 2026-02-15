@@ -10,7 +10,12 @@ public class FakeRootNode extends DefaultXmlNode {
   }
 
   public String getTagValue(String tagName) {
-    return tags.getValue(tagName);
+    Tag tag = getTag(tagName);
+    return tag.tagValue();
+  }
+
+  public Tag getTag(String tagName) {
+    return tags.getTag(tagName);
   }
 
   @Override

@@ -23,4 +23,10 @@ public class XmlParserScenario {
     assertEquals(expectedTagValue, rootNode.getTagValue(tagName));
     return this;
   }
+
+  public XmlParserScenario thenTheTagAttributeShouldBe(String tagName, String attributeName, String expectedAttributeValue) {
+    Tag tag = rootNode.getTag(tagName);
+    assertEquals(expectedAttributeValue, tag.getAttributeValue(attributeName));
+    return this;
+  }
 }

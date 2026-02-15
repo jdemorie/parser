@@ -8,9 +8,9 @@ public class DefaultXmlNode implements XmlNode {
   public DefaultXmlNode(String currentTagName) {
     this.currentTagName = currentTagName;
   }
-  
+
   @Override
-  public XmlNode getSubNode(String childName, Attributes xmlAttrs) {
+  public XmlNode getSubNode(String childName, Attributes xmlAttrs) throws XmlParsingException {
     return SilentXmlNode.INSTANCE;
   }
 

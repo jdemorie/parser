@@ -2,23 +2,17 @@ package org.demo.parser;
 
 import org.xml.sax.Attributes;
 
+import java.util.Optional;
+
 public class XmlUtils {
   private XmlUtils() {
   }
 
-  public static String getNonEmptyAttrValue(String xmlAttrName, Attributes xmlAttributes) throws XmlParsingException {
-    String attrValue = getAttrValue(xmlAttrName, xmlAttributes);
-    if (attrValue.isEmpty()) {
-      throw new XmlParsingException("Attribute '" + xmlAttrName + "' cannot be empty");
+  public static Optional<String> getOptionalAttrValue(String xmlAttrName, Attributes xmlAttributes) throws XmlParsingException {
+    String attrValue = xmlAttributes.getValue(xmlAttrName);
+    if (attrValue != null) {
+      return Optional.of(attrValue);
     }
-    return attrValue;
-  }
-
-  public static String getAttrValue(String xmlAttrName, Attributes xmlAttributes) throws XmlAttributeNotFoundException {
-    String val = xmlAttributes.getValue(xmlAttrName);
-    if (val == null) {
-      throw new XmlAttributeNotFoundException(xmlAttrName);
-    }
-    return val;
+    return Optional.empty();
   }
 }
